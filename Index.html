@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu QR Code</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1e1e2f,#3a3a60);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#ffffff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+    width:320px;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.qr{
+    width:200px;
+    height:200px;
+    margin:0 auto 20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#5865F2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#404eed;
+}
+
+.status{
+    margin-top:15px;
+    font-size:14px;
+    color:green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Meu QR Code</h1>
+
+    <!-- TROQUE O LINK PELO SEU QR CODE -->
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SEU_LINK_AQUI" alt="QR Code">
+
+    <button onclick="puxar()">Puxar</button>
+
+    <div class="status" id="status"></div>
+</div>
+
+<script>
+function puxar(){
+    document.getElementById("status").innerHTML = "✅ Código puxado com sucesso!";
+}
+</script>
+
+</body>
+</html>
