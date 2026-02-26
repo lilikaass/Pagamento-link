@@ -3,60 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meu QR Code</title>
+<title>QR Ultra Premium</title>
 
 <style>
 body{
     margin:0;
     padding:0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#1e1e2f,#3a3a60);
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg,#0f0f1a,#1c1c3a,#2a2a5e,#12122b);
+    background-size:400% 400%;
+    animation: bg 12s ease infinite;
     display:flex;
     justify-content:center;
     align-items:center;
     height:100vh;
 }
 
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
 .container{
-    background:#ffffff;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
     padding:30px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    border-radius:25px;
     text-align:center;
-    width:320px;
+    width:350px;
+    box-shadow:0 0 40px rgba(155,89,255,0.7);
+    border:1px solid rgba(255,255,255,0.2);
 }
 
 h1{
-    margin-bottom:20px;
-    color:#333;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    margin-bottom:15px;
+    outline:none;
 }
 
 .qr{
     width:200px;
     height:200px;
-    margin:0 auto 20px;
+    margin:15px auto;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(88,101,242,0.8);
+    display:none;
 }
 
 button{
     width:100%;
     padding:15px;
     border:none;
-    border-radius:12px;
-    background:#5865F2;
+    border-radius:15px;
+    background: linear-gradient(45deg,#5865F2,#9b59ff);
     color:white;
     font-size:16px;
+    font-weight:bold;
     cursor:pointer;
     transition:0.3s;
 }
 
 button:hover{
-    background:#404eed;
+    transform: scale(1.05);
+    box-shadow:0 0 20px #9b59ff;
 }
 
 .status{
     margin-top:15px;
     font-size:14px;
-    color:green;
+    color:#00ffae;
 }
 </style>
 </head>
@@ -64,20 +88,47 @@ button:hover{
 <body>
 
 <div class="container">
-    <h1>Meu QR Code</h1>
+    <h1>💎 Área Exclusiva</h1>
 
-    <!-- TROQUE O LINK PELO SEU QR CODE -->
-    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SEU_LINK_AQUI" alt="QR Code">
+    <input type="password" id="senha" placeholder="Digite a senha">
 
-    <button onclick="puxar()">Puxar</button>
+    <button onclick="verificar()">🔐 Liberar Acesso</button>
+
+    <img class="qr" id="qr"
+    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SEU_LINK_AQUI"
+    alt="QR Code">
+
+    <button onclick="puxar()" id="btnPuxar" style="display:none;">🚀 Puxar Agora</button>
 
     <div class="status" id="status"></div>
 </div>
 
+<audio id="som">
+<source src="https://www.soundjay.com/buttons/sounds/button-3.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-function puxar(){
-    document.getElementById("status").innerHTML = "✅ Código puxado com sucesso!";
+
+let senhaCorreta = "1234"; // TROQUE AQUI
+
+function verificar(){
+    let senha = document.getElementById("senha").value;
+
+    if(senha === senhaCorreta){
+        document.getElementById("qr").style.display = "block";
+        document.getElementById("btnPuxar").style.display = "block";
+        document.getElementById("status").innerHTML = "✅ Acesso liberado!";
+    }else{
+        document.getElementById("status").innerHTML = "❌ Senha incorreta!";
+    }
 }
+
+function puxar(){
+    document.getElementById("som").play();
+    localStorage.setItem("ultimoAcesso", new Date());
+    document.getElementById("status").innerHTML = "🚀 Código puxado com sucesso!";
+}
+
 </script>
 
 </body>
